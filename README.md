@@ -2,36 +2,58 @@
 
 Data behind **I. A. Rather, S. L. Pitz and J. Schaffner-Bielich,
 "Ultra-compact twin stars with hybrid equations of state from bosonic dark matter",
-[arXiv:2609.03964](https://arxiv.org/abs/2609.03964)**.
+[arXiv:2609.03964](https://arxiv.org/abs/2609.03964)**, and behind the companion Letter
+"Extreme Redshifts beyond the Causal Bound as a Signature of Dark Matter in Ultra-Compact
+Hybrid Stars" (manuscript).
 
 Compact stars with a strong first-order phase transition to quark matter and a second
 fluid of self-interacting bosonic dark matter, solved with the two-fluid TOV equations.
-Each run is a 30 x 80 grid in the central pressures `(p^c_NM, p^c_DM)`.
+Each run is a grid in the central pressures `(p^c_NM, p^c_DM)`: 80 x 30 points
+(80 x 45 for `P10_E250_10__mb100_n40`). The number of rows can fall slightly below the
+full grid, see the table below.
+
+This release contains only the parameter combinations that appear in the two manuscripts.
+An earlier version of the release held 53 combinations; the other 42 were removed and
+remain in the git history.
 
 ## Layout
 
 ```
-grids/      53 parameter combinations
-  <combo>/two_fluid_full.dat    master table, 26 columns
+grids/      11 parameter combinations
+  <combo>/two_fluid_full.dat    master table, 27 columns
   <combo>/z_metric_grid.npz     surface redshift, both definitions
 COLUMNS.md  full column definitions
 ```
 
 Combination names are `P<Pt>_E<deps>_<cs2>__mb<m_b>_n<n>`:
 
-| field | meaning | values |
+| field | meaning | values in this release |
 |---|---|---|
 | `Pt` | transition pressure, MeV/fm^3 | 10, 30, 100, 120 |
 | `deps` | energy-density jump, MeV/fm^3 | 250, 400, 500, 600 |
 | `cs2` | quark speed of sound squared | `10` = 1.0, `07` = 0.7 |
-| `m_b` | boson mass, MeV | 100, 200, 300, 1000 |
+| `m_b` | boson mass, MeV | 100, 300, 1000 |
 | `n` | self-interaction exponent | 4, 40 |
 
-Two runs carry a `_hiDM` suffix: extended central-DM-pressure range, not used in the paper.
+Everything in the manuscripts derives from `two_fluid_full.dat`. Mass-radius, tidal,
+stability and redshift tables that appeared in the working tree are subsets of it and are
+not duplicated here.
 
-Everything in the paper derives from `two_fluid_full.dat`. Mass-radius, tidal, stability
-and redshift tables that appeared in the working tree are subsets of it and are not
-duplicated here.
+## Which combinations the manuscripts show
+
+| combination | rows | Letter | long paper (current draft) |
+|---|---|---|---|
+| `P10_E250_10__mb300_n40` | 2397 | all figures | mass-radius, radial profiles, tidal deformability, compactness contour, redshift contour, redshift vs mass |
+| `P30_E250_10__mb300_n40` | 2397 | | mass-radius, mass-gravitational-radius, compactness contour |
+| `P100_E500_10__mb300_n40` | 2397 | | mass-radius |
+| `P120_E600_10__mb300_n40` | 2397 | | mass-radius |
+| `P120_E400_10__mb300_n40` | 2397 | | mass-gravitational-radius, tidal deformability |
+| `P30_E250_10__mb1000_n4` | 2358 | | mass-radius |
+| `P120_E400_10__mb1000_n4` | 2358 | | mass-radius, tidal deformability |
+| `P10_E250_10__mb1000_n4` | 2358 | | tidal deformability |
+| `P10_E250_10__mb300_n4` | 2385 | | redshift vs mass |
+| `P30_E250_07__mb300_n40` | 2397 | | appendix, `c_QM^2 = 0.7` |
+| `P10_E250_10__mb100_n40` | 3600 | | "ultimate twins" section |
 
 ## Equations of state
 
@@ -62,49 +84,35 @@ A. Kurkela, E. S. Fraga, J. Schaffner-Bielich and A. Vuorinen, Astrophys. J. **7
 
 The EoS tables are available from the authors on request.
 
-## Which combinations the paper shows
-
-| figure | combination |
-|---|---|
-| Fig. 1 | `P10_E250_10__mb300_n40`, `P30_E250_10__mb300_n40`, `P100_E500_10__mb300_n40`, `P120_E600_10__mb300_n40` |
-| Fig. 2 | `P30_E250_10__mb1000_n4`, `P120_E400_10__mb1000_n4` |
-| Fig. 3 | `P30_E250_10__mb300_n40`, `P120_E400_10__mb300_n40` |
-| Fig. 4 | `P10_E250_10__mb300_n40` (two configurations) |
-| Fig. 5 | `P10_E250_10__mb300_n40`, `P120_E400_10__mb300_n40`, `P10_E250_10__mb1000_n4`, `P120_E400_10__mb1000_n4` |
-| Fig. 6 | `P10_E250_10__mb300_n40`, `P30_E250_10__mb300_n40` |
-| Fig. 7, 8 | `P10_E250_10__mb300_n40`, `P10_E250_10__mb300_n4` |
-| Appendix | `P30_E250_07__mb300_n40` |
-| "ultimate twins" (text) | `P10_E250_10__mb100_n40` |
-
-The remaining combinations are part of the same survey and are released for completeness.
-
 ## Surface redshift — which column to use
 
 Two definitions are provided, and they are **not** interchangeable.
 
-**`z_NM_surf`** (column 15 of `two_fluid_full.dat`, and `z_nm` in the `.npz`)
-
-```
-z_surf = [1 - 2 M(r <= R_NM) / R_NM]^(-1/2) - 1
-```
-
-counts only the mass enclosed by the normal-matter surface. **These are the values plotted
-in Figs. 7 and 8 of the paper.** They are reproduced here unchanged so that the release
-matches the published figures.
-
-**`z_met`** (in the `.npz` only)
+**`z_met`** (column 27 of `two_fluid_full.dat`, and `z_met` in the `.npz`) — the
+redshift of photons emitted at the normal-matter surface, as measured at infinity:
 
 ```
 z_met = exp(-Phi(R_NM)) - 1,    Phi(R_grav) = (1/2) ln(1 - 2 M_tot / R_grav)
 ```
 
-with `Phi` integrated inward from `R_grav` through the dark-matter distribution.
+with `Phi` integrated inward from `R_grav` through the dark-matter distribution. This is
+the definition used in the Letter and in the current draft of the long paper. **Use this
+column.**
 
-The vacuum expression above is valid only where the exterior of `R_NM` is empty. For a
-**dark-matter core** (`R_DM < R_NM`) that holds, and the two agree to machine precision —
-verified across all 51 grids carrying an `.npz`. For a **dark-matter halo**
-(`R_DM > R_NM`) the region above the emitting surface is not vacuum, the vacuum formula
-does not apply, and `z_met` is the redshift a distant observer measures.
+**`z_NM_surf`** (column 15, and `z_nm` in the `.npz`) — the vacuum formula
+
+```
+z_surf = [1 - 2 M(r <= R_NM) / R_NM]^(-1/2) - 1
+```
+
+counts only the mass enclosed by the normal-matter surface. It is valid only where the
+exterior of `R_NM` is empty. These are the values plotted in the redshift figures of the
+earlier release of this data (October 2026), and they are kept unchanged for comparison.
+
+For a **dark-matter core** (`R_DM <= R_NM`) the exterior is empty, and the two agree to
+machine precision (checked on all 11 grids of this release). For a **dark-matter halo**
+(`R_DM > R_NM`) the region above the emitting surface is not vacuum, and only `z_met` is
+the redshift a distant observer measures.
 
 The difference is large. For `P10_E250_10__mb300_n40`, over stable configurations:
 
@@ -113,9 +121,13 @@ The difference is large. For `P10_E250_10__mb300_n40`, over stable configuration
 | DM core | 0.002 – 0.808 | 0.002 – 0.808 |
 | DM halo | 0.017 – 0.771 | 0.051 – 3.468 |
 
-**Recommendation: use `z_nm` only to reproduce the published figures. For any new analysis
-of halo configurations, use `z_met`.** The discussion of the halo redshift range in the
-paper follows `z_nm` and is superseded by `z_met` for those configurations.
+Column 27 was appended to the files of the earlier release from the corresponding
+`z_metric_grid.npz`, which is aligned row-for-row with the table; columns 1–26 are
+unchanged.
+
+For very extended dark-matter halos (`m_b = 100 MeV`), `z_met` becomes very large: the
+maximum over stable configurations of `P10_E250_10__mb100_n40` is 53. Treat such
+configurations with care.
 
 ## Stability
 
@@ -124,7 +136,7 @@ The single-fluid turning point `dM/dp^c > 0` is not the stability boundary for t
 gravitationally coupled fluids; `stable_hippert` (column 24, `dM/dN_B > 0`) is provided
 for comparison.
 
-Comparing the two criteria over this grid, the branch termination moves by up to
+Quoted for the earlier 53-combination release: the branch termination moves by up to
 +0.31 M_sun (two-fluid more restrictive) and down to -0.45 M_sun (less restrictive) for
 `m_b` = 300–1000 MeV. For `m_b` = 100 MeV, where the dark matter forms a very extended
 halo, the spread is far larger and the two criteria are not comparable in any simple way.
@@ -137,9 +149,7 @@ import numpy as np
 a = np.genfromtxt("grids/P10_E250_10__mb300_n40/two_fluid_full.dat", comments="#")
 M, R_NM, f_DM, Lam = a[:, 5], a[:, 9], a[:, 11], a[:, 16]
 stable = a[:, 24] > 0                      # two-fluid criterion
-
-z = np.load("grids/P10_E250_10__mb300_n40/z_metric_grid.npz")
-z_observable = z["z_met"]                  # aligned row-for-row with the table above
+z_observable = a[:, 26]                    # z_met, column 27
 ```
 
 ## Citation
